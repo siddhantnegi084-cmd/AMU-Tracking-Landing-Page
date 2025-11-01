@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Digital Farm Management Portal — MRL & AMU Monitoring</title>
+  <meta name="description" content="Portal for monitoring Maximum Residue Limits (MRL) and Antimicrobial Usage (AMU) in livestock — data-driven, traceable, and farmer-friendly." />
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- External CSS -->
+<style>
+    :root {
+  --bg: linear-gradient(135deg,#ecfeff 0%, #eef2ff 100%);
+  --accent-1: #06b6d4;
+  --accent-2: #60a5fa;
+  --muted: #64748b;
+  --card: #ffffff;
+  --radius: 12px;
+  --shadow: 0 8px 30px rgba(2,6,23,0.06);
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: #0f172a;
+}
+
+.container { max-width: 1150px; margin: 0 auto; padding: 24px; }
+
+/* NAVBAR */
+.topbar {
+  position: sticky; top: 0;
+  background: rgba(255,255,255,0.6);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid rgba(2,6,23,0.04);
+}
+.nav { display: flex; align-items: center; justify-content: space-between; }
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand .title { font-weight: 700; }
+.brand .tag { font-size: 12px; color: var(--muted); }
+.menu { display: flex; gap: 16px; align-items: center; }
+.menu a { color: #0f172a; text-decoration: none; font-weight: 600; }
+.menu .cta {
+  background: linear-gradient(90deg,var(--accent-1),var(--accent-2));
+  color: white; padding: 8px 14px; border-radius: 10px;
+}
+
+/* HERO */
+.hero { padding: 48px 0; }
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 520px;
+  gap: 28px;
+  align-items: center;
+}
+.hero-left h1 { font-size: 34px; margin-bottom: 12px; }
+.lead { color: var(--muted); margin-bottom: 18px; }
+.cta-row { display: flex; gap: 12px; margin-bottom: 18px; }
+
+.btn {
+  display: inline-block;
+  padding: 12px 18px;
+  border-radius: 12px;
+  text-decoration: none;
+  font-weight: 700;
+}
+.btn-primary {
+  background: linear-gradient(90deg,var(--accent-2),var(--accent-1));
+  color: white;
+}
+.btn-outline {
+  border: 2px solid rgba(2,6,23,0.06);
+  color: var(--muted);
+  background: transparent;
+}
+.benefits {
+  display: flex; gap: 12px; list-style: none; padding: 0; margin: 0;
+}
+.benefits li {
+  background: white;
+  padding: 8px 10px;
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  font-size: 13px;
+}
+.mock-img {
+  width: 100%; border-radius: 14px; box-shadow: var(--shadow);
+}
+
+/* FEATURES */
+.features { padding: 36px 0; }
+.features h2 { margin-bottom: 18px; }
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 18px;
+}
+.card {
+  background: white;
+  padding: 18px;
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+}
+
+/* HOW IT WORKS */
+.how { padding: 28px 0; }
+.steps { display: flex; gap: 16px; }
+.step {
+  background: white;
+  padding: 18px;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  flex: 1;
+}
+.step .num {
+  background: linear-gradient(90deg,var(--accent-1),var(--accent-2));
+  width: 36px; height: 36px;
+  border-radius: 10px;
+  color: white; display: flex;
+  align-items: center; justify-content: center;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+/* IMPACT */
+.impact { padding: 36px 0; background: linear-gradient(180deg,rgba(255,255,255,0.4),transparent); }
+.stats-grid { display: flex; gap: 18px; }
+.stat {
+  background: white;
+  padding: 22px;
+  border-radius: 14px;
+  flex: 1;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+.stat .num { font-size: 28px; font-weight: 800; color: var(--accent-2); }
+
+/* SIGNUP */
+.signup { padding: 38px 0; }
+.signup-card {
+  max-width: 680px;
+  margin: 0 auto;
+  background: white;
+  padding: 26px;
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+.signup-card form { display: grid; gap: 10px; margin-top: 8px; }
+.signup-card input, .signup-card select {
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(2,6,23,0.06);
+}
+.form-msg { color: var(--muted); font-size: 14px; margin-top: 8px; }
+
+/* FOOTER */
+.sitefoot { padding: 20px 0; color: var(--muted); font-size: 14px; text-align: center; }
+
+/* RESPONSIVE */
+@media (max-width:980px) {
+  .hero-grid { grid-template-columns: 1fr; }
+  .cards { grid-template-columns: 1fr; }
+  .steps { flex-direction: column; }
+  .stats-grid { flex-direction: column; }
+  .menu { display: none; }
+}
+
+</style>
+</head>
+
+<body>
+  <!-- Navigation Bar -->
+  <header class="topbar">
+    <div class="container nav">
+      <div class="brand">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="1" y="1" width="22" height="22" rx="6" fill="url(#g)" />
+          <path d="M7 15c1-3 5-7 10-6" stroke="#fff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <defs>
+            <linearGradient id="g" x1="0" x2="1">
+              <stop offset="0" stop-color="#2dd4bf"/>
+              <stop offset="1" stop-color="#60a5fa"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <div>
+          <div class="title">AgriGuard</div>
+          <div class="tag">MRL & AMU Monitoring Portal</div>
+        </div>
+      </div>
+      <nav class="menu">
+        <a href="#features">Features</a>
+        <a href="#how">How it works</a>
+        <a href="#stats">Impact</a>
+        <a class="cta" href="#signup">Get Started</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-left">
+        <h1>Digital Farm Management for safe, traceable livestock products</h1>
+        <p class="lead">Monitor Maximum Residue Limits (MRL) and Antimicrobial Usage (AMU) across your herds — capture samples, track treatments, and produce compliance-ready reports.</p>
+
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#signup">Start Free Trial</a>
+          <a class="btn btn-outline" href="#how">See Demo</a>
+        </div>
+
+        <ul class="benefits">
+          <li>Automated MRL alerts</li>
+          <li>AMU tracking & dashboards</li>
+          <li>Traceability for each animal</li>
+        </ul>
+      </div>
+
+      <div class="hero-right">
+        <img src="https://cdn-icons-png.flaticon.com/512/3075/3075977.png" alt="Farm Dashboard Illustration" class="mock-img" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section id="features" class="container features">
+    <h2>Core Features</h2>
+    <div class="cards">
+      <article class="card">
+        <h3>MRL Monitoring</h3>
+        <p>Log lab results, set custom MRL thresholds for different compounds and species, and receive automatic alerts when values exceed limits.</p>
+      </article>
+
+      <article class="card">
+        <h3>AMU Tracking</h3>
+        <p>Record antimicrobial usage by animal, purpose, and dosage. Visualize patterns and identify overuse hotspots.</p>
+      </article>
+
+      <article class="card">
+        <h3>Traceability & Reports</h3>
+        <p>Maintain chain-of-custody records for samples, generate compliance reports, and display QR codes for verified products.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- How it Works -->
+  <section id="how" class="how container">
+    <h2>How it Works</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <h4>Register Herd</h4>
+        <p>Add animals or batches with IDs, tags, and health history.</p>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <h4>Record Treatments</h4>
+        <p>Log treatments, lab results, and withdrawal periods. The system calculates MRL risk automatically.</p>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <h4>Analyze & Report</h4>
+        <p>View dashboards, export reports, and get AMU reduction recommendations.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Impact Section -->
+  <section id="stats" class="impact">
+    <div class="container">
+      <h2>Impact in Numbers</h2>
+      <div class="stats-grid">
+        <div class="stat">
+          <div class="num" data-target="78">0</div>
+          <p>Reduction in unnecessary AMU (%)</p>
+        </div>
+        <div class="stat">
+          <div class="num" data-target="92">0</div>
+          <p>Compliance with MRL reporting (%)</p>
+        </div>
+        <div class="stat">
+          <div class="num" data-target="1500">0</div>
+          <p>Samples processed / month</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Signup Section -->
+  <section id="signup" class="signup container">
+    <div class="signup-card">
+      <h3>Get Started with AgriGuard</h3>
+      <p>Join pilot farms and access MRL & AMU monitoring tools free for 60 days.</p>
+      <form id="signupForm">
+        <input type="text" name="name" placeholder="Full name" required />
+        <input type="email" name="email" placeholder="Email address" required />
+        <select name="farm_size">
+          <option value="small">Small (1-50 animals)</option>
+          <option value="medium">Medium (51-500 animals)</option>
+          <option value="large">Large (500+ animals)</option>
+        </select>
+        <button class="btn btn-primary" type="submit">Request Access</button>
+        <p id="formMsg" class="form-msg"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="sitefoot">
+    <div class="container">
+      <p>© <span id="year"></span> AgriGuard — Built for safer livestock products • <a href="#">Privacy</a> • <a href="#">Contact</a></p>
+    </div>
+  </footer>
+
+  <!-- JS -->
+  <script>
+    // JS for animated counters and form submission
+document.addEventListener('DOMContentLoaded', () => {
+  // Footer year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Animated counters
+  document.querySelectorAll('.num').forEach(num => {
+    const target = +num.getAttribute('data-target');
+    let count = 0;
+    const speed = 40;
+    const update = () => {
+      if (count < target) {
+        count += Math.ceil(target / 50);
+        num.textContent = count > target ? target : count;
+        setTimeout(update, speed);
+      }
+    };
+    update();
+  });
+
+  // Form submission message
+  const form = document.getElementById('signupForm');
+  const msg = document.getElementById('formMsg');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const name = form.name.value || "Farmer";
+    msg.textContent = `Thank you, ${name}! Your request has been received.`;
+    form.reset();
+    setTimeout(() => msg.textContent = '', 6000);
+  });
+});
+  </script>
+</body>
+</html>
